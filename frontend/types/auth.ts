@@ -6,7 +6,12 @@ export type TestAccount = {
   email: string;
   password: string;
   role: Role;
+  position: string;
 };
+
+// What the UI is allowed to know about the signed-in user.
+// No password and no email: this object is sent to the browser.
+export type SessionUser = Pick<TestAccount, "name" | "role" | "position">;
 
 export type FormState = {
   message: string;

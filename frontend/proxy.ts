@@ -1,23 +1,10 @@
-import { JWTPayload, jwtVerify } from "jose";
 import { NextRequest, NextResponse } from "next/server";
+import { verifyToken } from "./lib/auth/session";
 
-// Helper: is this token genuine? Returns what's inside it if yes, or null if no
-async function verifyToken(
-  token: string | undefined,
-  secret: Uint8Array<ArrayBuffer>,
-): Promise<JWTPayload | null> {
-  if (!token) return null;
-
-  // jwtVerify throws when a token is fake, edited or expired, so catch that here
-  try {
-    const { payload } = await jwtVerify(token, secret, {
-      algorithms: ["HS256"],
-    });
-
-    return payload;
-  } catch {
-    return null;
-  }
+function redirectToLogin(request: NextRequest) {
+  const response = NextResponse.redirect(new URL("/login", request.url));
+  response.cookies.delete("session"); // important if a token fails, so clears stale cookies
+  return response;
 }
 
 // The guard: runs before a page loads and decides whether the visitor may go in
@@ -55,17 +42,13 @@ export async function proxy(request: NextRequest) {
   const session = await verifyToken(tokensValue, secret);
 
   // Not genuine (fake, edited or expired): send them to sign in again
-  if (!session) {
-    const response = NextResponse.redirect(new URL("/login", request.url));
-    response.cookies.delete("session"); // important if a token fails, so clears stale cookies
-    return response;
-  }
+  if (!session) return redirectToLogin(request);
 
   const roles = ["Employee", "Manager", "Admin"];
-  const role = roles.find((r) => session.role === r);
-  if (!role) return NextResponse.redirect(new URL("/login", request.url));
+  const role = roles.find((r) => session?.role === r);
+  if (!role) return redirectToLogin(request);
 
-  const orgRole = role.toLowerCase();
+  const orgRole = role?.toLowerCase();
 
   const roleHome = `/${orgRole}/dashboard`;
   // The section of the app their role is allowed in, e.g. "/manager"

@@ -9,6 +9,7 @@ export const TEST_ACCOUNTS: TestAccount[] = [
     email: "chiamaka.eze@harbourpoint.ng",
     password: "employee123",
     role: "Employee",
+    position: "Employee",
   },
   {
     id: "m01",
@@ -16,6 +17,7 @@ export const TEST_ACCOUNTS: TestAccount[] = [
     email: "femi.adeyemi@harbourpoint.ng",
     password: "manager123",
     role: "Manager",
+    position: "Manager",
   },
   {
     id: "a01",
@@ -23,5 +25,6 @@ export const TEST_ACCOUNTS: TestAccount[] = [
     email: "ngozi.okonkwo@harbourpoint.ng",
     password: "admin123",
     role: "Admin",
+    position: "Admin",
   },
 ];

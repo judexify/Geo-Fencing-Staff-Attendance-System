@@ -6,14 +6,18 @@ import { PLACEHOLDER } from "@/lib/data/placeholder";
 import { MANAGER_NAV } from "./managerNav";
 import UserCard from "../ui/UserCard";
 import Logo from "../ui/Logo";
+// WRONG: TestAccount includes the password; client components only need SessionUser
+// import { TestAccount } from "@/types/auth";
+import type { SessionUser } from "@/types/auth";
 
 type Props = {
   /** Mobile only: whether the drawer is open. Always visible from lg up. */
   open: boolean;
   onClose: () => void;
+  user: SessionUser;
 };
 
-function ManagerSideBar({ open, onClose }: Props) {
+function ManagerSideBar({ open, onClose, user }: Props) {
   const pathname = usePathname();
 
   return (
@@ -65,7 +69,7 @@ function ManagerSideBar({ open, onClose }: Props) {
           })}
         </nav>
 
-        <UserCard />
+        <UserCard user={user} />
       </aside>
 
       {/* Mobile backdrop */}

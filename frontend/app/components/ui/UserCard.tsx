@@ -1,9 +1,16 @@
-import Link from "next/link";
 import { LuLogOut } from "react-icons/lu";
 import { PLACEHOLDER } from "@/lib/data/placeholder";
+import { logout } from "@/app/actions/auth";
+// WRONG: TestAccount includes the password; client components only need SessionUser
+// import { TestAccount } from "@/types/auth";
+import type { SessionUser } from "@/types/auth";
 
-function UserCard() {
-  const { name, role, position } = PLACEHOLDER.user;
+type Prop = {
+  user: SessionUser;
+};
+
+function UserCard({ user }: Prop) {
+  const { name, role, position } = user;
 
   const initials = name
     .split(" ")
@@ -25,14 +32,16 @@ function UserCard() {
             {role} · {position}
           </div>
         </div>
-        <Link
-          href="/login"
-          title="Sign out"
-          aria-label="Sign out"
-          className="inline-flex size-8 items-center justify-center rounded-md text-txt-muted transition-colors hover:bg-hover hover:text-ink"
-        >
-          <LuLogOut className="size-4" aria-hidden />
-        </Link>
+        <form action={logout}>
+          <button
+            type="submit"
+            title="Sign out"
+            aria-label="Sign out"
+            className="inline-flex size-8 items-center justify-center rounded-md text-txt-muted transition-colors hover:bg-hover hover:text-ink"
+          >
+            <LuLogOut className="size-4" aria-hidden />
+          </button>
+        </form>
       </div>
     </div>
   );
